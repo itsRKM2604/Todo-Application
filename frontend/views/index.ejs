@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Docker Todo Application</title>
+
+    <style>
+        
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 750px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.todo-form input {
+    flex: 1;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 15px;
+    min-width: 0;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-size: 14px;
+}
+
+.todo-form button {
+    background: #2563eb;
+}
+
+.todo-form button:hover {
+    background: #1d4ed8;
+}
+
+.todo-list h2 {
+    margin-bottom: 20px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+}
+
+.todo-text {
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #94a3b8;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.actions form {
+    display: inline;
+}
+
+.complete-btn {
+    background: #16a34a;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.empty {
+    color: #64748b;
+    padding: 15px 0;
+}
+
+.error {
+    padding: 12px;
+    margin-bottom: 20px;
+    color: #b91c1c;
+    background: #fee2e2;
+    border-radius: 6px;
+}
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media (max-width: 550px) {
+    .container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .todo-form {
+        flex-direction: column;
+    }
+
+    .todo-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My Todo Application</h1>
+            <p>Manage your daily tasks</p>
+        </header>
+
+        <% if (error) { %>
+            <div class="error">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <!-- Add Todo Form -->
+
+        <form action="/add" method="POST" class="todo-form">
+
+            <input
+                type="text"
+                name="todo"
+                placeholder="Enter your task..."
+                required
+                maxlength="200"
+            >
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+
+        <!-- Todo List -->
+
+        <div class="todo-list">
+
+            <h2>My Tasks</h2>
+
+            <% if (todos.length === 0) { %>
+
+                <p class="empty">No tasks available.</p>
+
+            <% } %>
+
+
+            <% todos.forEach(todo => { %>
+
+                <div class="todo-item">
+
+                    <div class="todo-text">
+
+                        <% if (todo.completed) { %>
+
+                            <span class="completed">
+                                <%= todo.todo %>
+                            </span>
+
+                        <% } else { %>
+
+                            <span>
+                                <%= todo.todo %>
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+
+                    <div class="actions">
+
+                        <% if (!todo.completed) { %>
+
+                            <form action="/complete/<%= todo.id %>" method="POST">
+
+                                <button type="submit" class="complete-btn">
+                                    Complete
+                                </button>
+
+                            </form>
+
+                        <% } %>
+
+
+                        <form action="/delete/<%= todo.id %>" method="POST">
+
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+        <footer>
+            <p>Node.js + Express | Flask | MongoDB | Docker</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
